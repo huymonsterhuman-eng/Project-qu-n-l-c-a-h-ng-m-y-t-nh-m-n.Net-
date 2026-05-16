@@ -47,6 +47,16 @@ public class UserDAL
         return null;
     }
 
+    public bool IsUsernameExists(string username)
+    {
+        using var conn = DBConnection.GetConnection();
+        using var cmd = new SqlCommand(
+            "SELECT COUNT(1) FROM dbo.Users WHERE Username = @Username", conn);
+        cmd.Parameters.AddWithValue("@Username", username);
+        conn.Open();
+        return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+    }
+
     public void Add(User user)
     {
         using var conn = DBConnection.GetConnection();

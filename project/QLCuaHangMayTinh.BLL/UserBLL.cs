@@ -40,6 +40,8 @@ public class UserBLL
             throw new Exception("Mật khẩu phải có ít nhất 6 ký tự.");
         if (user.Role != "Admin" && user.Role != "Staff")
             throw new Exception("Role không hợp lệ.");
+        if (_userDAL.IsUsernameExists(user.Username.Trim()))
+            throw new Exception($"Tên đăng nhập '{user.Username.Trim()}' đã tồn tại. Vui lòng chọn tên khác.");
         try
         {
             user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(plainPassword);

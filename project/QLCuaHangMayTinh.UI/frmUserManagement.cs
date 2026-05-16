@@ -105,6 +105,26 @@ public partial class frmUserManagement : Form
     }
     private void btnRefresh_Click(object sender, EventArgs e) => LoadUsers();
 
+    private void btnDelete_Click(object sender, EventArgs e)
+    {
+        var user = GetSelected();
+        if (user == null) { Warn("Vui lòng chọn tài khoản cần xóa."); return; }
+
+        if (MessageBox.Show(
+            $"Xóa vĩnh viễn tài khoản '{user.Username}'?\nHành động này không thể hoàn tác.",
+            "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
+        try
+        {
+            _userBLL.Delete(user.UserID, SessionManager.CurrentUser!.UserID);
+            MessageBox.Show("Đã xóa tài khoản.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            LoadUsers();
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Lỗi: {ex.Message}", "Không thể xóa", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
     private User? GetSelected() =>
         dgvUsers.SelectedRows.Count > 0 ? dgvUsers.SelectedRows[0].DataBoundItem as User : null;
 

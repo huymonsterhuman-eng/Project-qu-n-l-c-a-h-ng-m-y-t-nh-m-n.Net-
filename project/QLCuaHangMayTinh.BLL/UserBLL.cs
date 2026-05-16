@@ -102,6 +102,26 @@ public class UserBLL
         catch (Exception ex) { throw new Exception("Đặt lại mật khẩu thất bại: " + ex.Message); }
     }
 
+    public bool Delete(int userID, int currentUserID)
+    {
+        var user = _userDAL.GetByID(userID)
+            ?? throw new Exception("Không tìm thấy người dùng.");
+
+        if (user.Username.Equals("admin", StringComparison.OrdinalIgnoreCase))
+            throw new Exception("Không thể xóa tài khoản 'admin'.");
+
+        if (userID == currentUserID)
+            throw new Exception("Không thể xóa tài khoản đang đăng nhập.");
+
+        if (_userDAL.HasLinkedOrders(userID))
+            throw new Exception(
+                $"Không thể xóa tài khoản '{user.Username}' vì đã có lịch sử giao dịch. " +
+                "Hãy dùng 'Đổi trạng thái' để vô hiệu hóa thay thế.");
+
+        try { _userDAL.Delete(userID); return true; }
+        catch (Exception ex) { throw new Exception("Xóa tài khoản thất bại: " + ex.Message); }
+    }
+
     public bool SetActive(int userID, bool isActive)
     {
         try { _userDAL.SetActive(userID, isActive); return true; }

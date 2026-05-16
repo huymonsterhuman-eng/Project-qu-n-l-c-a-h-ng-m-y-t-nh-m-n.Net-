@@ -25,6 +25,7 @@ partial class frmUserManagement
         btnEdit      = new Button();
         btnToggle    = new Button();
         btnResetPwd  = new Button();
+        btnDelete    = new Button();
         lblCount     = new Label();
         btnRefresh   = new Button();
 
@@ -120,9 +121,15 @@ partial class frmUserManagement
         btnResetPwd.Font = new Font("Segoe UI", 9.5F); btnResetPwd.Cursor = Cursors.Hand;
         btnResetPwd.Click += new EventHandler(btnResetPwd_Click);
 
+        btnDelete.Text = "🗑 Xóa"; btnDelete.Size = new Size(100, 34); btnDelete.Location = new Point(480, 9);
+        btnDelete.BackColor = Color.FromArgb(211, 47, 47); btnDelete.ForeColor = Color.White;
+        btnDelete.FlatStyle = FlatStyle.Flat; btnDelete.FlatAppearance.BorderSize = 0;
+        btnDelete.Font = new Font("Segoe UI", 9.5F); btnDelete.Cursor = Cursors.Hand;
+        btnDelete.Click += new EventHandler(btnDelete_Click);
+
         lblCount.Text = ""; lblCount.Font = new Font("Segoe UI", 9F);
         lblCount.ForeColor = Color.Gray; lblCount.Size = new Size(150, 34);
-        lblCount.Location = new Point(480, 17);
+        lblCount.Location = new Point(590, 17);
 
         btnRefresh.Text = "↻ Làm mới"; btnRefresh.Size = new Size(100, 34);
         btnRefresh.Location = new Point(872, 9);
@@ -132,7 +139,7 @@ partial class frmUserManagement
         btnRefresh.Font = new Font("Segoe UI", 9.5F); btnRefresh.Cursor = Cursors.Hand;
         btnRefresh.Click += new EventHandler(btnRefresh_Click);
 
-        pnlBottom.Controls.AddRange(new Control[] { btnAdd, btnEdit, btnToggle, btnResetPwd, lblCount, btnRefresh });
+        pnlBottom.Controls.AddRange(new Control[] { btnAdd, btnEdit, btnToggle, btnResetPwd, btnDelete, lblCount, btnRefresh });
 
         Controls.Add(dgvUsers); Controls.Add(pnlBottom); Controls.Add(pnlTop);
 
@@ -148,6 +155,6 @@ partial class frmUserManagement
     private Button btnSearch, btnReset;
     private DataGridView dgvUsers;
     private Panel pnlBottom;
-    private Button btnAdd, btnEdit, btnToggle, btnResetPwd, btnRefresh;
+    private Button btnAdd, btnEdit, btnToggle, btnResetPwd, btnDelete, btnRefresh;
     private Label lblCount;
 }

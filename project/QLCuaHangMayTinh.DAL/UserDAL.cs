@@ -57,6 +57,32 @@ public class UserDAL
         return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
     }
 
+    public bool HasLinkedOrders(int userID)
+    {
+        using var conn = DBConnection.GetConnection();
+        using var cmd = new SqlCommand(
+            "SELECT CASE WHEN EXISTS (" +
+            "    SELECT 1 FROM dbo.ImportOrders WHERE UserID = @UserID" +
+            "    UNION ALL" +
+            "    SELECT 1 FROM dbo.ExportOrders  WHERE UserID = @UserID" +
+            "    UNION ALL" +
+            "    SELECT 1 FROM dbo.SalesOrders   WHERE UserID = @UserID" +
+            ") THEN 1 ELSE 0 END", conn);
+        cmd.Parameters.AddWithValue("@UserID", userID);
+        conn.Open();
+        return Convert.ToInt32(cmd.ExecuteScalar()) == 1;
+    }
+
+    public void Delete(int userID)
+    {
+        using var conn = DBConnection.GetConnection();
+        using var cmd = new SqlCommand(
+            "DELETE FROM dbo.Users WHERE UserID = @UserID", conn);
+        cmd.Parameters.AddWithValue("@UserID", userID);
+        conn.Open();
+        cmd.ExecuteNonQuery();
+    }
+
     public void Add(User user)
     {
         using var conn = DBConnection.GetConnection();

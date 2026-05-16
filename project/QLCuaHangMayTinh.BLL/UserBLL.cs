@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using BCrypt.Net;
 using QLCuaHangMayTinh.DAL;
 using QLCuaHangMayTinh.Models;
@@ -34,6 +35,8 @@ public class UserBLL
     {
         if (string.IsNullOrWhiteSpace(user.Username))
             throw new Exception("Tên đăng nhập không được để trống.");
+        if (!Regex.IsMatch(user.Username.Trim(), @"^[a-zA-Z0-9_]+$"))
+            throw new Exception("Tên đăng nhập chỉ được chứa chữ cái (a-z, A-Z), số (0-9) và dấu gạch dưới (_). Không được có khoảng trắng hoặc ký tự đặc biệt.");
         if (string.IsNullOrWhiteSpace(user.FullName))
             throw new Exception("Họ tên không được để trống.");
         if (string.IsNullOrWhiteSpace(plainPassword) || plainPassword.Length < 6)

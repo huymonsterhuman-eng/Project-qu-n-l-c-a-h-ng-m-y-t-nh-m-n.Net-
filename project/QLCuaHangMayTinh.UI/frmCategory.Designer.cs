@@ -1,4 +1,4 @@
-namespace QLCuaHangMayTinh.UI;
+﻿namespace QLCuaHangMayTinh.UI;
 
 partial class frmCategory
 {
@@ -194,6 +194,8 @@ partial class frmCategory
         // frmCategory
         // 
         BackColor = Color.FromArgb(245, 245, 245);
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode       = AutoScaleMode.Font;
         ClientSize = new Size(700, 480);
         Controls.Add(dgvCategories);
         Controls.Add(pnlBottom);

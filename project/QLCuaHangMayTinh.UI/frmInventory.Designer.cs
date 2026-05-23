@@ -1,4 +1,4 @@
-namespace QLCuaHangMayTinh.UI;
+﻿namespace QLCuaHangMayTinh.UI;
 
 partial class frmInventory
 {
@@ -302,6 +302,8 @@ partial class frmInventory
         // frmInventory
         //
         BackColor = Color.FromArgb(245, 245, 245);
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode       = AutoScaleMode.Font;
         ClientSize = new Size(980, 800);
         Controls.Add(dgvStock);
         Controls.Add(pnlBatchDetail);

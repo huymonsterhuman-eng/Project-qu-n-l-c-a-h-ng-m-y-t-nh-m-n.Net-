@@ -1,4 +1,4 @@
-namespace QLCuaHangMayTinh.UI;
+﻿namespace QLCuaHangMayTinh.UI;
 
 partial class frmMain
 {
@@ -38,6 +38,8 @@ partial class frmMain
         var sidebarHover = Color.FromArgb(21, 101, 192);
 
         // Form
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode       = AutoScaleMode.Font;
         ClientSize    = new Size(1200, 700);
         StartPosition = FormStartPosition.CenterScreen;
         Text          = "Quản Lý Cửa Hàng Máy Tính";

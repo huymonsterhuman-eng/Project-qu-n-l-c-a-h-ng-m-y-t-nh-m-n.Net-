@@ -1,4 +1,4 @@
-namespace QLCuaHangMayTinh.UI;
+﻿namespace QLCuaHangMayTinh.UI;
 
 partial class frmCategoryDetail
 {
@@ -22,6 +22,8 @@ partial class frmCategoryDetail
         SuspendLayout();
 
         var f = new Font("Segoe UI", 10F);
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode       = AutoScaleMode.Font;
         ClientSize   = new Size(420, 260);
         BackColor    = Color.FromArgb(245, 245, 245);
         Font         = f;

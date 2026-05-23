@@ -1,4 +1,4 @@
-namespace QLCuaHangMayTinh.UI;
+﻿namespace QLCuaHangMayTinh.UI;
 
 partial class frmSupplier
 {
@@ -37,6 +37,8 @@ partial class frmSupplier
         SuspendLayout();
 
         var f = new Font("Segoe UI", 10F);
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode       = AutoScaleMode.Font;
         ClientSize  = new Size(1100, 620);
         BackColor   = Color.FromArgb(245, 245, 245);
         Font        = f; Text = "Quản lý Nhà Cung Cấp";

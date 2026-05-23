@@ -1,4 +1,4 @@
-namespace QLCuaHangMayTinh.UI;
+﻿namespace QLCuaHangMayTinh.UI;
 
 partial class frmLogin
 {
@@ -26,6 +26,8 @@ partial class frmLogin
         SuspendLayout();
 
         // Form
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode       = AutoScaleMode.Font;
         ClientSize      = new Size(420, 340);
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox     = false;

@@ -1,4 +1,4 @@
-namespace QLCuaHangMayTinh.UI;
+﻿namespace QLCuaHangMayTinh.UI;
 
 partial class frmOrderDetail
 {
@@ -43,6 +43,8 @@ partial class frmOrderDetail
         SuspendLayout();
 
         var f = new Font("Segoe UI", 10F);
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode       = AutoScaleMode.Font;
         ClientSize        = new Size(940, 680);
         FormBorderStyle   = FormBorderStyle.FixedDialog;
         MaximizeBox       = false; MinimizeBox = false;

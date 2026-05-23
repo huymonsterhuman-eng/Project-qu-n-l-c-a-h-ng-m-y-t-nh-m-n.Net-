@@ -1,4 +1,4 @@
-namespace QLCuaHangMayTinh.UI;
+﻿namespace QLCuaHangMayTinh.UI;
 
 partial class frmProductDetail
 {
@@ -59,6 +59,8 @@ partial class frmProductDetail
         var labelColor = Color.FromArgb(60, 60, 60);
 
         // Form
+        AutoScaleDimensions = new SizeF(7F, 15F);
+        AutoScaleMode       = AutoScaleMode.Font;
         ClientSize      = new Size(820, 590);
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox     = false;

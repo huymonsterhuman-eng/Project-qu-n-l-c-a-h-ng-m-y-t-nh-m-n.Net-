@@ -45,10 +45,11 @@ partial class frmOrderDetail
         var f = new Font("Segoe UI", 10F);
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode       = AutoScaleMode.Font;
-        ClientSize        = new Size(940, 680);
-        FormBorderStyle   = FormBorderStyle.FixedDialog;
+        ClientSize        = new Size(940, 600);
+        AutoScroll        = true;
+        FormBorderStyle   = FormBorderStyle.FixedSingle;
         MaximizeBox       = false; MinimizeBox = false;
-        StartPosition     = FormStartPosition.CenterParent;
+        StartPosition     = FormStartPosition.CenterScreen;
         Text              = "Chi tiết Đơn Hàng";
         BackColor         = Color.FromArgb(245, 245, 245);
         Font              = f;

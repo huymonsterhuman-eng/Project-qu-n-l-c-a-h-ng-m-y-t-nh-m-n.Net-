@@ -327,7 +327,7 @@ partial class frmImportOrder
         btnRefresh.FlatStyle = FlatStyle.Flat;
         btnRefresh.Font = new Font("Segoe UI", 9.5F);
         btnRefresh.ForeColor = Color.White;
-        btnRefresh.Location = new Point(1711, 9);
+        btnRefresh.Location = new Point(931, 9);
         btnRefresh.Name = "btnRefresh";
         btnRefresh.Size = new Size(100, 34);
         btnRefresh.TabIndex = 6;
